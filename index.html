@@ -262,7 +262,7 @@ document.addEventListener('click',()=>document.querySelectorAll('.msm.open').for
 ['cCat','cMode','cInfo'].forEach(id=>$(id).onchange=renderCal);
 $('cPrev').onclick=()=>{customRange=null;viewStart.setMonth(viewStart.getMonth()-1);renderCal()};$('cNext').onclick=()=>{customRange=null;viewStart.setMonth(viewStart.getMonth()+1);renderCal()};
 $('cToday').onclick=()=>{customRange=null;viewStart=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);renderCal()};
-function getDays(){const days=[];let a,b;if(customRange){a=customRange.start;b=customRange.end}else{a=viewStart;b=new Date(viewStart.getFullYear(),viewStart.getMonth()+2,0)}for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))days.push(new Date(d));return days}
+function getDays(){const days=[];let a,b;if(customRange){a=customRange.start;b=customRange.end}else{a=viewStart;b=new Date(viewStart.getFullYear(),viewStart.getMonth()+1,0)}for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))days.push(new Date(d));return days}
 function calMatch(p){const v=k=>MSV[k]||[];const cat=$('cCat').value;
  return visibleDivs().includes(p.div)&&p.status!=='Cancelled'&&(!v('div').length||v('div').includes(p.div))&&(cat==='ALL'||(cat==='LT'?isLT(p):cat==='PP'?isPP(p):!isLT(p)&&!isPP(p)))
  &&(!v('mgr').length||p.mgr.some(m=>v('mgr').includes(m)))&&(!v('asst').length||p.asst.some(m=>v('asst').includes(m)))&&(!v('venue').length||v('venue').includes(p.venue))&&(!v('co').length||v('co').includes(p.client))&&(!$('cInfo').value||check(p).lvl===$('cInfo').value)}
@@ -271,7 +271,7 @@ function tipHTML(p){const r=pr(p);let h=`<b>${esc(p.name)}</b><br>${esc(p.city)}
  if(r.tol.length||r.tos.length){h+='<br><br><b>Training:</b>';if(r.tol.length)h+='<br>Online: '+r.tol.map(dk).join(', ');if(r.tos.length)h+='<br>Onsite: '+r.tos.map(dk).join(', ')}return h}
 function renderCal(){
  const days=getDays(),fmtD=d=>d.getDate()+' '+MS[d.getMonth()].slice(0,3)+' '+d.getFullYear();
- $('cLabel').textContent=customRange?fmtD(customRange.start)+' - '+fmtD(customRange.end):MS[viewStart.getMonth()]+' '+viewStart.getFullYear()+' - '+MS[(viewStart.getMonth()+1)%12]+' '+new Date(viewStart.getFullYear(),viewStart.getMonth()+1,1).getFullYear();
+ $('cLabel').textContent=customRange?fmtD(customRange.start)+' - '+fmtD(customRange.end):MS[viewStart.getMonth()]+' '+viewStart.getFullYear();
  $('cLegend').innerHTML=visibleDivs().map(d=>`<span><i class="sw" style="background:${COLORS[d]}"></i>${d}</span>`).join('')+`<span><i class="sw" style="background:${SAMIR}"></i>Samir's projects</span><span><i class="sw" style="background:${TRAIN}"></i>Training (T-OL / T-OS)</span>`+infoLegend;
  const d0=days[0],d1=days[days.length-1];const inR=p=>{const r=pr(p);return r.e>=d0&&r.vs<=d1};
  const all=P.filter(p=>calMatch(p));$('sbar').textContent=all.length+' projects in the test data match the filters · '+all.filter(inR).length+' in this view';
@@ -291,7 +291,7 @@ function renderCal(){
  T.querySelectorAll('th[data-col]').forEach(th=>th.onclick=()=>{selCol=selCol===th.dataset.col?null:th.dataset.col;renderCal()});
  T.querySelectorAll('[data-id]').forEach(el=>{el.onclick=()=>openForm(+el.dataset.id);if(el.classList.contains('bar')){const p=P.find(x=>x.id===+el.dataset.id);el.onmouseenter=()=>{$('tip').innerHTML=tipHTML(p);$('tip').style.display='block'};el.onmousemove=e=>{$('tip').style.left=Math.min(e.clientX+14,innerWidth-330)+'px';$('tip').style.top=(e.clientY-10)+'px'};el.onmouseleave=()=>$('tip').style.display='none'}})}
 const tog=(open,close)=>{$(close).classList.remove('open');$(open).classList.toggle('open')};
-$('cVr').onclick=()=>{const a=customRange?customRange.start:viewStart,b=customRange?customRange.end:new Date(viewStart.getFullYear(),viewStart.getMonth()+2,0);$('vrFrom').value=dk(a);$('vrTo').value=dk(b);tog('vrPanel','xpPanel')};
+$('cVr').onclick=()=>{const a=customRange?customRange.start:viewStart,b=customRange?customRange.end:new Date(viewStart.getFullYear(),viewStart.getMonth()+1,0);$('vrFrom').value=dk(a);$('vrTo').value=dk(b);tog('vrPanel','xpPanel')};
 $('vrX').onclick=()=>$('vrPanel').classList.remove('open');
 $('vrGo').onclick=()=>{const a=D($('vrFrom').value),b=D($('vrTo').value);if(!a||!b){toast('Please select both From and To dates.');return}if(b<a){toast('The To date must be on or after the From date.');return}customRange={start:a,end:b};$('vrPanel').classList.remove('open');renderCal()};
 $('vrReset').onclick=()=>{customRange=null;$('vrPanel').classList.remove('open');renderCal()};
