@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibes Projects 2027 · Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bk:#0b0b0b;--pu:#ce00ff;--li:#baff00;--dg:#283338;--bg:#f4f4f2;--card:#fff;--ink:#0b0b0b;--mut:#6b7378;--line:#e4e6e7;
+--ok:#1fa45a;--warn:#f5a300;--bad:#e5243b;--off:#9aa0a4;
+--HO:#27ae60;--AUH:#3498db;--DXB:#9b59b6;--HOS:#e67e22}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;min-height:40px;font-weight:600}
+input,select,textarea{border:1px solid #d5d9db;border-radius:10px;padding:8px 10px;min-height:42px;background:#fff;width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pu);outline-offset:0;border-color:var(--pu)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px}
+header{background:var(--bk);color:#fff}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0 0}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:12px;background:var(--pu);display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+.brand h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}.brand p{margin:2px 0 0;color:#b9c0c4;font-size:13px}
+.test{background:var(--li);color:#0b0b0b;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#cfd5d8}
+.who b{color:#fff}.acc{border:1px solid #3a4448;border-radius:999px;padding:3px 10px}
+.who button{min-height:30px;font-size:12px;background:transparent;color:var(--li);border-color:#3a4448}
+.newbtn{background:var(--li)!important;color:#0b0b0b!important;border-color:var(--li)!important;min-height:40px!important;font-size:14px!important}
+.tabs{display:flex;gap:4px;padding:14px 0 0;overflow-x:auto}
+.tabs button{flex:0 0 auto;background:transparent;color:#cfd5d8;border:0;border-radius:10px 10px 0 0;padding:0 16px;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.tabs{flex-wrap:wrap;row-gap:6px;padding-bottom:8px}.tabs button{border-radius:10px}.tabs button[aria-selected=true]{background:#fff}}
+main{padding:18px 0 60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.filters{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:8px;margin-bottom:14px}
+@media(max-width:1000px){.filters{grid-template-columns:1fr 1fr}}
+.ftog{display:none}@media(max-width:700px){.ftog{display:block;width:100%;margin-bottom:8px}.filters.shut select{display:none}.filters.shut{grid-template-columns:1fr}.g .pc{min-width:150px;max-width:150px;padding:0 6px}.g .pc small{padding-left:0}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mut);margin:4px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.c-ok{background:var(--ok)}.c-warn{background:var(--warn)}.c-bad{background:var(--bad)}.c-off{background:var(--off)}
+/* calendar */
+.calhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.calhead h2{margin:0 8px 0 0;font-size:22px}
+.gscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table.g{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}
+.g th,.g td{border-bottom:1px solid #eef0f1;height:34px;padding:0;text-align:center}
+.g thead th{background:#fafafa;font-weight:600;color:var(--mut);position:sticky;top:0;z-index:2;min-width:28px}
+.g thead th.we{color:var(--pu)}.g thead th.td{background:var(--pu);color:#fff;border-radius:6px 6px 0 0}
+.g .pc{position:sticky;left:0;background:#fff;z-index:1;text-align:left;padding:0 10px;min-width:260px;max-width:260px;border-right:1px solid var(--line);cursor:pointer}
+.g thead .pc{z-index:3}
+.g .pc .nm{display:flex;align-items:center;gap:7px;font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .pc small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:17px}
+.g tr.dv td{background:var(--bk);color:var(--li);font-weight:800;text-align:left;padding:0 10px;height:30px;position:sticky;left:0}
+.g td.d{position:relative}.g td.d.we{background:#fafafa}.g td.d.tdc{background:#f8e6ff}
+.bar{position:absolute;left:0;right:0;top:8px;bottom:8px}
+.bar.s{border-radius:0}.bar.s.first{border-radius:6px 0 0 6px;left:2px}.bar.s.last{border-radius:0 6px 6px 0;right:2px}.bar.s.first.last{border-radius:6px}
+.bar.b{background:repeating-linear-gradient(45deg,#d9dde0 0 4px,#eef0f1 4px 8px)}
+.mk{position:absolute;top:2px;right:2px;font-size:9px;font-weight:800;background:#ffd400;color:#0b0b0b;border-radius:3px;padding:0 3px;z-index:1}
+.g tr.pr:hover td.pc{background:#faf5ff}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--off);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.card:hover{border-color:var(--pu)}
+.card h3{margin:0;font-size:16px;line-height:1.25}.card .cl{color:var(--mut);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;background:#f0f1f2;color:#283338}
+.chip.dv{color:#fff}.chip.st{background:#0b0b0b;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12.5px;color:#283338}.meta span{color:var(--mut)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:8px;padding:4px 9px}
+.b-ok{background:#e3f6ea;color:#11743d}.b-warn{background:#fff3d6;color:#8a5a00}.b-bad{background:#fde3e6;color:#b0101f}.b-off{background:#eceeef;color:#5b6266}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;min-height:0;font-weight:400}
+.kpi b{display:block;font-size:34px;font-weight:800;line-height:1.1}.kpi span{color:var(--mut);font-size:13px}
+.kpi.dark{background:var(--bk);color:#fff;border-color:var(--bk)}.kpi.dark b{color:var(--li)}.kpi.dark span{color:#b9c0c4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.hb{display:grid;grid-template-columns:120px 1fr 40px;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.hb i{display:block;height:18px;border-radius:5px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:8px 6px}.t td{border-bottom:1px solid #f0f1f2;padding:8px 6px}.t td.n{text-align:right;font-weight:700}
+/* missing */
+.miss{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;cursor:pointer}
+.miss:hover{border-color:var(--pu)}.miss .x{flex:1}.miss h4{margin:0 0 4px;font-size:14.5px}.miss .chips .chip{background:#fff3d6;color:#8a5a00}.miss.bad .chips .chip{background:#fde3e6;color:#b0101f}
+h2.sec{font-size:15px;margin:18px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+/* drawer form */
+.ov{position:fixed;inset:0;background:rgba(11,11,11,.55);z-index:50;display:none}.ov.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--bg);z-index:51;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.dh{background:var(--bk);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.dh h2{margin:0;font-size:18px}.dh button{background:transparent;color:#fff;border-color:#3a4448}
+.prog{padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.pbar{flex:1;min-width:120px;height:8px;background:#eceeef;border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok)}
+.db{overflow-y:auto;padding:14px 16px 100px;flex:1}
+fieldset{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px 14px;margin:0 0 12px}
+legend{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding:0 6px;color:var(--dg)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.fg .full{grid-column:1/-1}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;font-weight:600;color:#283338;margin-bottom:4px}
+label .rq{color:var(--bad)}.fld.missing input,.fld.missing select,.fld.missing textarea{border-color:var(--warn);background:#fffaf0}
+.fld.missing.crit input,.fld.missing.crit select{border-color:var(--bad);background:#fff5f6}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:40px;font-weight:600}.seg button.on{background:var(--bk);color:#fff;border-color:var(--bk)}
+.fld.missing .seg button{border-color:var(--warn)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#f0f1f2;border-radius:8px;padding:8px 10px;color:#283338}
+.ppl{display:flex;flex-wrap:wrap;gap:6px}.ppl button{min-height:34px;font-size:13px;font-weight:500;border-radius:999px}.ppl button.on{background:var(--pu);color:#fff;border-color:var(--pu)}
+.df{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.save{background:var(--pu);color:#fff;border-color:var(--pu)}.del{color:var(--bad)}
+.hist{font-size:12.5px;color:var(--mut)}.hist div{padding:4px 0;border-bottom:1px dashed #eceeef}
+/* gate */
+.gate{position:fixed;inset:0;background:var(--bk);z-index:80;display:grid;place-items:center;padding:16px}.gate[hidden]{display:none}
+.gbox{background:#fff;border-radius:20px;padding:22px;width:min(460px,100%)}
+.gbox h2{margin:12px 0 4px}.gbox p{color:var(--mut);margin:0 0 14px;font-size:14px}
+.opts{display:grid;gap:8px}.opts button{text-align:left;min-height:52px;display:flex;justify-content:space-between;align-items:center}
+.opts button small{color:var(--mut);font-weight:500}
+.note{font-size:12px;color:var(--mut);background:#f6f7f7;border-radius:10px;padding:10px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bk);color:#fff;padding:10px 16px;border-radius:10px;z-index:90;display:none;font-size:14px}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+footer{font-size:12px;color:var(--mut);text-align:center;padding:20px}footer button{min-height:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="hd">
+  <div class="brand"><div class="mark">V</div><div><h1>Vibes Projects 2027<span class="test">TEST</span></h1><p>Project Delivery · Samir@vibes.ae</p></div></div>
+  <div class="who"><span>Signed in as <b id="meName">-</b></span><span class="acc" id="meAcc"></span><button id="switchBtn">Switch</button><button class="newbtn" id="newBtn">+ New project</button></div>
+ </div>
+ <nav class="tabs" id="tabs">
+  <button data-v="cal" aria-selected="true">Calendar</button><button data-v="list" aria-selected="false">Projects</button><button data-v="dash" aria-selected="false">Dashboard</button><button data-v="miss" aria-selected="false">Missing info <span id="missCount"></span></button>
+ </nav>
+</div></header>
+
+<main class="wrap">
+ <button class="ftog" id="ftog">Show filters</button>
+ <div class="filters shut" id="fbox">
+  <input id="fq" placeholder="Search project, client, venue, number…">
+  <select id="fdiv"></select><select id="fmgr"></select><select id="fst"></select><select id="fcity"></select><select id="fcomp"></select>
+ </div>
+ <div class="legend" id="legend"></div>
+ <section id="v-cal"></section>
+ <section id="v-list" hidden></section>
+ <section id="v-dash" hidden></section>
+ <section id="v-miss" hidden></section>
+</main>
+<footer>Test version · changes are saved only in this browser · <button id="resetBtn">Reset test data</button> <button id="xlsBtn">Export Excel</button></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Project form">
+ <div class="dh"><h2 id="fTitle">New project</h2><button id="xBtn">Close</button></div>
+ <div class="prog"><span id="pTxt"></span><div class="pbar"><i id="pBar"></i></div><span id="pBadge"></span></div>
+ <div class="db" id="fBody"></div>
+ <div class="df"><button class="del" id="delBtn">Cancel project</button><button id="cBtn">Close</button><button class="save" id="sBtn">Save project</button></div>
+</aside>
+
+<div class="gate" id="gate">
+ <div class="gbox" id="g1">
+  <div class="mark">V</div><h2>Vibes Projects 2027</h2><p>Choose your access. In the real app, each one opens with its own PIN.</p>
+  <div class="opts" id="accOpts"></div>
+  <div class="note">Test only. No PIN is needed here and nothing is shared with anyone.</div>
+ </div>
+ <div class="gbox" id="g2" hidden>
+  <div class="mark">V</div><h2>Who are you?</h2><p id="g2p"></p>
+  <select id="whoSel"></select>
+  <div id="tempBox" hidden style="margin-top:8px"><input id="tempName" placeholder="Temporary staff: type your full name"></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button id="g2back">Back</button><button class="save" id="g2ok" style="flex:1">Continue</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SEED=[{"id":1,"div":"HO","status":"Working on it","mgr":["Joanna Tirones"],"asst":[],"scope":"International","type":"Exhibition Stand","service":"HO","region":"Reg 1","client":"INTERMARINE SpA-Sede Sarzana","pno":"24805","name":"Navdex 2027","city":"Abu Dhabi","venue":"ADNEC","hall":"","start":"2027-01-25","end":"2027-01-29","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"1 hr prior","timings":"9:00–17:00","sup":null,"staff":1,"roles":"","uniform":"Black suit (BS)","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":2,"div":"HO","status":"Working on it","mgr":["Joanna Tirones"],"asst":[],"scope":"International","type":"Exhibition Stand","service":"HO","region":"Reg 1","client":"M-is","pno":"24689","name":"IDEX 2027","city":"Abu Dhabi","venue":"ADNEC","hall":"","start":"2027-01-25","end":"2027-01-29","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"1 hr prior","timings":"8:00 AM to 6:00 PM","sup":null,"staff":1,"roles":"","uniform":"Black suit (BS)","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":3,"div":"HO","status":"Not started","mgr":["Elena Nechushkina"],"asst":[],"scope":"Local","type":"Event","service":"HO","region":"Reg 1&2","client":"iCapital","pno":"24960","name":"iCapital Engage | AUH","city":"Abu Dhabi","venue":"Four Seasons Hotel Al Maryah Island","hall":"","start":"2027-01-26","end":"2027-01-26","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"1:00 PM – 7:30 PM","sup":null,"staff":2,"roles":"","uniform":"Black suit (BS)","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":4,"div":"HO","status":"Working on it","mgr":["Joanna Tirones"],"asst":[],"scope":"Local","type":"Event","service":"HO","region":"Reg 2","client":"Emerging Markets Intelligence & Research FZ-LLC","pno":"24997","name":"EMIR January Events","city":"Dubai","venue":"TAPASAKE Dubai","hall":"","start":"2027-01-26","end":"2027-01-26","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"8:30 AM – 2:30 PM","sup":null,"staff":3,"roles":"","uniform":"smart casual","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":5,"div":"HO","status":"Working on it","mgr":["Joanna Tirones"],"asst":[],"scope":"","type":"","service":"","region":"","client":"Mind Spirit Design","pno":"24925","name":"Private Event January 2027","city":"Dubai","venue":"","hall":"","start":"2027-01-27","end":"2027-01-27","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"6:00 PM – 10:30 PM","sup":null,"staff":6,"roles":"","uniform":"Black suit (BS)","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":6,"div":"HO","status":"Not started","mgr":["Elena Nechushkina"],"asst":[],"scope":"Local","type":"Event","service":"HO","region":"Reg 1&2","client":"iCapital","pno":"24960","name":"iCapital Engage | DXB","city":"Dubai","venue":"Mandarin Oriental Downtown, Dubai","hall":"","start":"2027-01-28","end":"2027-01-28","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"1:00 PM – 7:30 PM","sup":null,"staff":3,"roles":"","uniform":"Black suit (BS)","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":7,"div":"HO","status":"Working on it","mgr":["Elena Nechushkina"],"asst":[],"scope":"Local","type":"Event","service":"HO","region":"Reg 1","client":"Mari ME Topspin Sports Club and Facilities Management LLC","pno":"24721","name":"MADO 2026","city":"Abu Dhabi","venue":"ZSC","hall":"","start":"2027-01-29","end":"2027-02-06","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":1,"staff":11,"roles":"","uniform":"Client uniform","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":8,"div":"HO","status":"Working on it","mgr":["Elena Nechushkina"],"asst":[],"scope":"Local","type":"Exhibition","service":"HO","region":"Reg 2","client":"Hyve Events MEA FZE","pno":"24945","name":"Breakbulk Middle East 2027","city":"Dubai","venue":"DWTC","hall":"","start":"2027-01-30","end":"2027-02-03","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":0,"staff":4,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":9,"div":"HO","status":"Working on it","mgr":["Elena Nechushkina","Joanna Tirones"],"asst":[],"scope":"International","type":"Exhibition Stand","service":"HO","region":"Reg 2","client":"Lufthansa","pno":"24292","name":"MRO Middle East 2027","city":"Dubai","venue":"DWTC","hall":"","start":"2027-02-01","end":"2027-02-03","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":1,"roles":"","uniform":"Black suit (BS)","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":10,"div":"HO","status":"Not started","mgr":["Elena Nechushkina"],"asst":[],"scope":"International","type":"Exhibition Stand","service":"HO","region":"Reg 2","client":"SS Holding","pno":"23968","name":"Break Bulk ME 2027","city":"Dubai","venue":"DWTC","hall":"","start":"2027-02-02","end":"2027-02-03","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"Feb 1: 2 Hours, Feb 2: 9:00AM – 10:00AM","timings":"2 Feb (10AM-6PM), 3 Feb (10AM-5PM)","sup":null,"staff":2,"roles":"","uniform":"Black suit (BS)","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (HO tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":11,"div":"FOH AUH","status":"Not started","mgr":["Samir Haidar"],"asst":[],"scope":"Local","type":"Event","service":"FOH","region":"Reg 1","client":"Mari ME Topspin Sports Club and Facilities Management LLC – SPC","pno":"25003","name":"Mado 2027 Usher Coordinator","city":"Abu Dhabi","venue":"Tennis Centre Zayed Sport City Abu Dhabi","hall":"","start":"2027-01-28","end":"2027-02-07","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":0,"staff":1,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":12,"div":"FOH AUH","status":"Not started","mgr":["Samir Haidar"],"asst":[],"scope":"International","type":"Exhibition Stand","service":"FOH","region":"Reg 1","client":"WOOD","pno":"25026","name":"IDEX & NAVDEX 2027","city":"Abu Dhabi","venue":"ADNEC","hall":"","start":"2027-01-25","end":"2027-01-29","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":0,"staff":2,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":13,"div":"FOH AUH","status":"Not started","mgr":["Samir Haidar"],"asst":[],"scope":"Local","type":"Event","service":"FOH","region":"Reg 1","client":"BASSAM FREIHA FOUNDATION FOR ART WORK EXHIBITIONS ORGANIZATION - L.L.C - O.P.C","pno":"24959","name":"Gallery Assistant - Annual Leave Reliever (Jan. 2027)","city":"Abu Dhabi","venue":"Bassam Freiha Foundation","hall":"","start":"2027-01-01","end":"2027-01-10","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":0,"staff":1,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":14,"div":"FOH AUH","status":"Completed","mgr":["Faisal Khurshid Ali"],"asst":["Hassan Khawar"],"scope":"Local","type":"Event","service":"FOH","region":"Reg 1","client":"Ethara","pno":"24573","name":"Al Hosn Festival 2026 - AD Awards","city":"Abu Dhabi","venue":"Qasr Al Hosn, Abu Dhabi","hall":"","start":"2027-01-11","end":"2027-01-30","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"04:00 PM - 11:00 PM (weekdays) 04:00 PM - 12:00 PM (weekends)","sup":0,"staff":4,"roles":"","uniform":"UAE National Dress","accreditation":"Yes","contract":"No","waiver":"No","budget":"Yes","payment":"15 days after event","costing":"Submitted to Finance","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":15,"div":"FOH AUH","status":"Ongoing","mgr":["Faisal Khurshid Ali"],"asst":["Hassan Khawar"],"scope":"Local","type":"Event","service":"FOH","region":"Reg 1","client":"Pyxis","pno":"25049","name":"Special Olympics","city":"Abu Dhabi","venue":"Danat Al Ain","hall":"","start":"2026-12-16","end":"2026-12-16","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"As per the schedule","sup":1,"staff":9,"roles":"","uniform":"All Black","accreditation":"No","contract":"No","waiver":"No","budget":"No","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":16,"div":"FOH AUH","status":"Ongoing","mgr":["Faisal Khurshid Ali"],"asst":["Hassan Khawar"],"scope":"Local","type":"Event","service":"FOH","region":"Reg 1","client":"Pyxis","pno":"25056","name":"Special Olympics","city":"Abu Dhabi","venue":"Danat Al Ain","hall":"","start":"2026-12-17","end":"2026-12-18","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"As per the schedule","sup":1,"staff":8,"roles":"","uniform":"All Black","accreditation":"No","contract":"No","waiver":"No","budget":"No","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":17,"div":"FOH AUH","status":"Ongoing","mgr":["Katrina Ramos"],"asst":["Sarah Saleem","Kyla"],"scope":"Local","type":"Long Term","service":"VR","region":"Reg 1","client":"ADNEC - Capital Events","pno":"24903","name":"Telemarketing Staff - Extension","city":"Abu Dhabi","venue":"ADNEC","hall":"","start":"2026-12-11","end":"2027-02-28","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"As per the schedule","sup":0,"staff":1,"roles":"","uniform":"Office Formals","accreditation":"No","contract":"No","waiver":"No","budget":"No","payment":"End of each month","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":18,"div":"FOH AUH","status":"Ongoing","mgr":["Katrina Ramos"],"asst":["Sarah Saleem","Kyla"],"scope":"Local","type":"Long Term","service":"VR","region":"Reg 1","client":"ADNEC - Capital Events","pno":"24905","name":"Operations Assistant - Extension","city":"Abu Dhabi","venue":"ADNEC","hall":"","start":"2026-12-05","end":"2027-02-28","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"As per the schedule","sup":0,"staff":1,"roles":"","uniform":"Office Formals","accreditation":"No","contract":"No","waiver":"No","budget":"No","payment":"End of each month","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":19,"div":"FOH AUH","status":"Working on it","mgr":["Katrina Ramos"],"asst":["Sarah Saleem","Kyla"],"scope":"Local","type":"Long Term","service":"VR","region":"Reg 1","client":"ADNEC - Capital Events","pno":"24904","name":"Marketing Executive - Extension","city":"Abu Dhabi","venue":"ADNEC","hall":"","start":"2026-12-21","end":"2027-03-31","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"As per the schedule","sup":0,"staff":1,"roles":"","uniform":"Office Formals","accreditation":"No","contract":"No","waiver":"No","budget":"No","payment":"End of each month","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":20,"div":"FOH AUH","status":"Not started","mgr":["Katrina Ramos"],"asst":["Sarah Saleem","Kyla"],"scope":"Local","type":"Long Term","service":"VR","region":"Reg 1","client":"ADNEC - Capital Events","pno":"25006","name":"Extension of 5 staff","city":"Abu Dhabi","venue":"ADNEC","hall":"","start":"2027-01-01","end":"2027-03-31","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"As per the schedule","sup":0,"staff":5,"roles":"","uniform":"Office Formals","accreditation":"No","contract":"No","waiver":"No","budget":"No","payment":"End of each month","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH AUH tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":21,"div":"FOH DXB","status":"Working on it","mgr":["Zaid Almatloob"],"asst":["Julie Ann Turalde"],"scope":"Local","type":"Exhibition","service":"FOH","region":"Reg 2","client":"Messe Frankfurt","pno":"25019","name":"Intersec Global 2026 | Fairconstruction Supervisors","city":"Dubai","venue":"","hall":"","start":"2027-01-07","end":"2027-01-12","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"Office: Jan 7&8 - 9AM to 5PM DWTC- Jan 9-12 - 8AM to 6PM","sup":0,"staff":2,"roles":"Fair Construction Sups","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":22,"div":"FOH DXB","status":"Working on it","mgr":["Zaid Almatloob","Alaa Abdulkhalik"],"asst":["Julie Ann Turalde"],"scope":"International","type":"Exhibition Stand","service":"FOH","region":"Reg 2","client":"Reinsberg Group (Mother Company of Alvo)","pno":"24175","name":"WHX Dubai 2027","city":"Dubai","venue":"","hall":"","start":"2027-01-25","end":"2027-01-28","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"10:00 to 18:00/last day 10:00 to 17:00","sup":0,"staff":1,"roles":"Hospitality Staff","uniform":"own black T-shirt, black trousers and comfortable black running shoes","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":23,"div":"FOH DXB","status":"Working on it","mgr":["Zaid Almatloob","Alaa Abdulkhalik"],"asst":["Julie Ann Turalde"],"scope":"International","type":"Exhibition Stand","service":"FOH","region":"Reg 2","client":"Matachana Group","pno":"24915","name":"WHX Dubai 2027","city":"Dubai","venue":"","hall":"","start":"2027-01-25","end":"2027-01-28","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"10:00 to 18:00/last day 10:00 to 17:00","sup":0,"staff":1,"roles":"Hospitality Staff","uniform":"own black T-shirt, black trousers and comfortable black running shoes","accreditation":"","contract":"","waiver":"","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":24,"div":"FOH DXB","status":"Not started","mgr":["Samir Haidar"],"asst":[],"scope":"","type":"","service":"","region":"","client":"Informa","pno":"","name":"WHX Dubai","city":"","venue":"","hall":"","start":"2027-01-25","end":"2027-01-28","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"N/A","waiver":"N/A","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":25,"div":"FOH DXB","status":"Not started","mgr":["Samir Haidar"],"asst":[],"scope":"","type":"","service":"","region":"","client":"Informa","pno":"","name":"WHX Labs Dubai","city":"","venue":"","hall":"","start":"2027-01-25","end":"2027-01-28","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"N/A","waiver":"N/A","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":26,"div":"FOH DXB","status":"Working on it","mgr":["Zaid Almatloob","Alaa Abdulkhalik"],"asst":["Julie Ann Turalde"],"scope":"Local","type":"Event","service":"FOH","region":"Reg 2","client":"Sharjah Entrepreneurship Center","pno":"24185","name":"Sharjah Entrepreneurship Festival","city":"Dubai","venue":"","hall":"","start":"2027-01-30","end":"2027-01-31","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"Zone Managers – 4 Speaker Room Managers & Asst. Managers – 6 Registration Staff","uniform":"","accreditation":"","contract":"N/A","waiver":"N/A","budget":"","payment":"15 days after event","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":27,"div":"FOH DXB","status":"Working on it","mgr":["Zaid Almatloob"],"asst":["Julie Ann Turalde"],"scope":"Local","type":"Long Term","service":"VR","region":"Reg 2","client":"DMG Events - Saudi Arabia","pno":"23608","name":"Saudi Arabia Coatings Show 2027","city":"Dubai","venue":"DMG Office","hall":"","start":"2027-04-26","end":"2027-06-02","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"9:30AM to 6PM","sup":0,"staff":1,"roles":"telesale","uniform":"Office formal","accreditation":"N/A","contract":"Yes","waiver":"N/A","budget":"Yes","payment":"5 days after monthly cycle","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":28,"div":"FOH DXB","status":"Not started","mgr":["Samir Haidar"],"asst":[],"scope":"Local","type":"Exhibition","service":"FOH","region":"Reg 2","client":"Hyve Events MEA FZE","pno":"24945","name":"Breakbulk Middle East 2027","city":"Dubai","venue":"DWTC","hall":"","start":"2027-01-30","end":"2027-02-03","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":0,"staff":53,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":29,"div":"FOH DXB","status":"Not started","mgr":["Samir Haidar"],"asst":[],"scope":"Local","type":"Exhibition","service":"FOH","region":"Reg 2","client":"Messe Frankfurt Middle East GmbH (Dubai Branch)","pno":"25033","name":"Light + Intelligent Building Middle East 2027 (20th Edition)","city":"Dubai","venue":"DWTC","hall":"","start":"2027-01-10","end":"2027-01-14","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":0,"staff":21,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":30,"div":"FOH DXB","status":"Not started","mgr":["Samir Haidar"],"asst":[],"scope":"Local","type":"Exhibition","service":"FOH","region":"Reg 2","client":"Reed Exhibitions Limited","pno":"24133","name":"WFES 2027","city":"Dubai","venue":"ADNEC","hall":"","start":"2027-01-09","end":"2027-01-14","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":0,"staff":1,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (FOH DXB tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":31,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Etihad ARENA","pno":"","name":"Kevin Bridge","city":"Abu Dhabi","venue":"Etihad ARENA","hall":"","start":"2027-01-09","end":"2027-01-09","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":32,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Etihad ARENA","pno":"","name":"Erbu Gundes","city":"Abu Dhabi","venue":"Etihad ARENA","hall":"","start":"2027-01-15","end":"2027-01-15","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":33,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Etihad ARENA","pno":"","name":"IIFA","city":"Abu Dhabi","venue":"Etihad ARENA","hall":"","start":"2027-01-22","end":"2027-01-23","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":34,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Etihad ARENA","pno":"","name":"Ludovico Einaudi","city":"Abu Dhabi","venue":"Etihad ARENA","hall":"","start":"2027-01-24","end":"2027-01-24","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":35,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Etihad ARENA","pno":"","name":"THIS IS MICHAEL","city":"Abu Dhabi","venue":"Etihad ARENA","hall":"","start":"2027-01-30","end":"2027-01-30","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":36,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Etihad ARENA","pno":"","name":"Witney/paul smith","city":"Abu Dhabi","venue":"Etihad ARENA","hall":"","start":"2027-01-31","end":"2027-01-31","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":37,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Saadiyat","pno":"","name":"Kadim Alsaher","city":"Abu Dhabi","venue":"Saadiyat","hall":"","start":"2027-01-22","end":"2027-01-22","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":38,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Saadiyat","pno":"","name":"Tom Jones","city":"Abu Dhabi","venue":"Saadiyat","hall":"","start":"2027-01-23","end":"2027-01-23","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":39,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Saadiyat","pno":"","name":"Janet Jackson","city":"Abu Dhabi","venue":"Saadiyat","hall":"","start":"2027-01-30","end":"2027-01-30","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""},{"id":40,"div":"Hospitality","status":"Not started","mgr":["Fabian Cotter","Ahmad Saaydoun"],"asst":[],"scope":"Local","type":"Event","service":"Hospitality","region":"Reg 1","client":"Saadiyat","pno":"","name":"lauriyn Hill & wyclef jean","city":"Abu Dhabi","venue":"Saadiyat","hall":"","start":"2027-03-13","end":"2027-03-13","buildFrom":"","buildTo":"","onlineTraining":"","onsiteTraining":"","timings":"","sup":null,"staff":null,"roles":"","uniform":"","accreditation":"","contract":"","waiver":"","budget":"","payment":"","costing":"","notes":"","history":[{"t":"2026-12-17T19:40","by":"Bella (import)","what":"Imported from 2026 sheet (Hospitality tab)"}],"contactName":"","contactNo":"","staffNames":"","cost":"","onsite":"","cpt":""}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIVS=['HO','FOH AUH','FOH DXB','Hospitality'];
+const DCOL={'HO':'var(--HO)','FOH AUH':'var(--AUH)','FOH DXB':'var(--DXB)','Hospitality':'var(--HOS)'};
+const TEAM={'Director':['Samir Haidar'],'HO':['Elena Nechushkina','Joanna Tirones','Sarah Saleem','Nasreen Nazeem Abdul Raheem'],'FOH AUH':['Faisal Khurshid Ali','Katrina Ramos','Sami Abdelaal','Maryam Qasim','Abeer Alam','Hassan Khawar'],'FOH DXB':['Zaid Almatloob','Alaa Abdulkhalik','Julie Ann Turalde'],'Hospitality':['Ahmad Saaydoun','Fabian Cotter','Ali Zaghir']};
+const STATUSES=['Not started','Working on it','Costing / CPT','Ongoing','Completed','Cancelled'];
+const CITIES=['Abu Dhabi','Al Ain','Al Dhafra','Dubai','Sharjah','Ajman','RAK','Fujairah','Umm Al Quwain','Doha (Qatar)','Riyadh (KSA)','Other'];
+const SCOPES=['Local','International'],TYPES=['Event','Exhibition','Exhibition Stand','Long Term','Concert','Promotion','Payment Processing'],SERVICES=['FOH','HO','Hospitality','VR','CR','EP','HO/FOH'],REGIONS=['Reg 1','Reg 2','Reg 1&2'];
+const PAYS=['15 days after event','30 days after event','End of each month','5 days after monthly cycle','Advance payment','Other'];
+const COSTS=['Not started','In progress','Submitted to CPT','Submitted to Finance'];
+const UNIS=['Black suit (BS)','All black','Office formals','Smart casual','UAE national dress','Client uniform','Vibes uniform','Other'];
+const MS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+// fields: key,label,section,type,important,critical
+const KEY=[['name','Project name',1],['client','Client company',1],['pno','Project number',0],['mgr','Projects in-charge',1],['type','Category',0],['city','City',1],['venue','Venue',1],['start','Show dates',1],['timings','Timings',1],['staff','No. of staff',1],['uniform','Staff uniform',1],['accreditation','Accreditation',1],['contract','Contract',0],['budget','Budget signed',1],['payment','Payment terms',0]];
+const URGENT_DAYS=14;
+let P=[],ACC=null,ME='',TEMP=false,view='cal',month=null,editId=null,form=null;
+const LS='vp27_test_v1';
+const load=()=>{try{const s=localStorage.getItem(LS);P=s?JSON.parse(s):JSON.parse(JSON.stringify(SEED))}catch(e){P=JSON.parse(JSON.stringify(SEED))}};
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400)};
+const today=new Date();today.setHours(0,0,0,0);
+const D=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>{const d=D(s);return d?d.getDate()+' '+MS[d.getMonth()].slice(0,3)+' '+d.getFullYear():'-'};
+const range=p=>{if(!p.end||p.start===p.end)return fmt(p.start);const a=fmt(p.start),b=fmt(p.end);return (p.start.slice(0,4)===p.end.slice(0,4)?a.replace(/ \d{4}$/,''):a)+' – '+b};
+const empty=v=>v===null||v===undefined||v===''||(Array.isArray(v)&&!v.length);
+function check(p){
+ const miss=[];KEY.forEach(([k,l,c])=>{if(empty(p[k]))miss.push({k,l,c})});
+ const s=D(p.start),e=D(p.end||p.start);
+ if(e&&e<today&&!['Completed','Cancelled'].includes(p.status))miss.push({k:'status',l:'Status (show ended)',c:1});
+ if(p.budget==='No')miss.push({k:'budget',l:'Budget not signed yet',c:1});
+ const days=s?Math.round((s-today)/864e5):999;
+ const active=!['Completed','Cancelled'].includes(p.status);
+ let lvl='ok';
+ if(p.status==='Cancelled')lvl='off';else if(miss.length)lvl=(active&&days<=URGENT_DAYS&&(e>=today)&&miss.some(m=>m.c))?'bad':'warn';
+ return{miss,lvl,days}
+}
+const LV={ok:['Complete','b-ok'],warn:['Missing info','b-warn'],bad:['Urgent','b-bad'],off:['Cancelled','b-off']};
+const badge=c=>{const[t,cl]=LV[c.lvl];return `<span class="badge ${cl}"><span class="dot c-${c.lvl}"></span>${c.lvl==='ok'||c.lvl==='off'?t:t+' · '+c.miss.length}</span>`};
+/* access */
+const ACCS=[['admin','Admin (Samir)','Sees and edits all divisions'],['HO','HO team','HO projects only'],['FOH AUH','FOH AUH team','FOH AUH projects only'],['FOH DXB','FOH DXB team','FOH DXB projects only'],['Hospitality','Hospitality team','Hospitality projects only'],['view','HR / management','View and export only']];
+const visibleDivs=()=>ACC==='admin'||ACC==='view'?DIVS:[ACC];
+const canEdit=()=>ACC!=='view';
+$('accOpts').innerHTML=ACCS.map(([k,l,d])=>`<button data-a="${k}"><span>${l}</span><small>${d}</small></button>`).join('');
+$('accOpts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;ACC=b.dataset.a;fillWho();$('g1').hidden=true;$('g2').hidden=false};
+function fillWho(){let names;
+ if(ACC==='admin')names=['Samir Haidar'];else if(ACC==='view')names=['Sreelatha Rajeev','Ahamad Rizy','Oussama Takieddine'];else names=TEAM[ACC];
+ $('g2p').textContent=ACC==='admin'||ACC==='view'?'Pick your name.':'Pick your name. Seasonal or temporary staff can type their name.';
+ $('whoSel').innerHTML='<option value="">Select your name</option>'+names.map(n=>`<option>${esc(n)}</option>`).join('')+(ACC!=='admin'&&ACC!=='view'?'<option value="__temp">I\'m temporary / seasonal staff</option>':'');
+ $('tempBox').hidden=true}
+$('whoSel').onchange=()=>{$('tempBox').hidden=$('whoSel').value!=='__temp'};
+$('g2back').onclick=()=>{$('g2').hidden=true;$('g1').hidden=false};
+$('g2ok').onclick=()=>{let v=$('whoSel').value;TEMP=false;if(v==='__temp'){v=$('tempName').value.trim();TEMP=true;if(v.length<3){toast('Please type your full name');return}}if(!v){toast('Please pick your name');return}
+ ME=v;$('gate').hidden=true;$('meName').textContent=ME+(TEMP?' (temp)':'');$('meAcc').textContent=ACCS.find(a=>a[0]===ACC)[1];$('newBtn').hidden=!canEdit();$('delBtn').hidden=ACC!=='admin';setupFilters();render()};
+$('switchBtn').onclick=()=>{$('gate').hidden=false;$('g1').hidden=false;$('g2').hidden=true};
+/* filters */
+function setupFilters(){
+ const vis=P.filter(p=>visibleDivs().includes(p.div));
+ const opt=(id,lab,arr)=>{const cur=$(id).value;$(id).innerHTML=`<option value="">${lab}</option>`+arr.map(a=>`<option>${esc(a)}</option>`).join('');if(arr.includes(cur))$(id).value=cur};
+ opt('fdiv','All divisions',visibleDivs());$('fdiv').hidden=visibleDivs().length===1;
+ opt('fmgr','All managers',[...new Set(vis.flatMap(p=>p.mgr))].sort());
+ opt('fst','All statuses',STATUSES);opt('fcity','All cities',[...new Set(vis.map(p=>p.city).filter(Boolean))].sort());
+ $('fcomp').innerHTML='<option value="">All info levels</option><option value="ok">Complete</option><option value="warn">Missing info</option><option value="bad">Urgent</option>';
+}
+['fq','fdiv','fmgr','fst','fcity','fcomp'].forEach(id=>$(id).addEventListener('input',()=>render()));
+function filtered(){const q=$('fq').value.toLowerCase().trim();return P.filter(p=>visibleDivs().includes(p.div)&&(!$('fdiv').value||p.div===$('fdiv').value)&&(!$('fmgr').value||p.mgr.includes($('fmgr').value))&&(!$('fst').value||p.status===$('fst').value)&&(!$('fcity').value||p.city===$('fcity').value)&&(!$('fcomp').value||check(p).lvl===$('fcomp').value)&&(!q||[p.name,p.client,p.venue,p.pno,p.mgr.join(' ')].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.start.localeCompare(b.start))}
+/* tabs */
+$('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;[...$('tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));['cal','list','dash','miss'].forEach(v=>$('v-'+v).hidden=v!==view);render()};
+function legend(){$('legend').innerHTML=(view==='cal'?DIVS.filter(d=>visibleDivs().includes(d)).map(d=>`<span><i class="sw" style="background:${DCOL[d]}"></i>${d} show days</span>`).join('')+'<span><i class="sw" style="background:repeating-linear-gradient(45deg,#d9dde0 0 4px,#eef0f1 4px 8px)"></i>Build-up</span><span><i class="sw" style="background:#ffd400"></i>Training</span>':'')+'<span><i class="dot c-ok"></i>Complete</span><span><i class="dot c-warn"></i>Missing info</span><span><i class="dot c-bad"></i>Urgent: starts within '+URGENT_DAYS+' days with key info missing</span><span><i class="dot c-off"></i>Cancelled</span>'}
+function render(){legend();const L=filtered();const mc=P.filter(p=>visibleDivs().includes(p.div)&&['warn','bad'].includes(check(p).lvl)).length;$('missCount').textContent=mc?'('+mc+')':'';
+ if(view==='cal')renderCal(L);if(view==='list')renderList(L);if(view==='dash')renderDash(L);if(view==='miss')renderMiss(L)}
+/* calendar */
+function renderCal(L){
+ if(!month){const t=today<new Date(2027,0,1)?new Date(2027,0,1):today;month={y:t.getFullYear(),m:t.getMonth()}}
+ const y=month.y,m=month.m,dim=new Date(y,m+1,0).getDate(),ms=new Date(y,m,1),me=new Date(y,m,dim);
+ const inM=L.filter(p=>{const s=D(p.buildFrom||p.start),e=D(p.end||p.start);return s<=me&&e>=ms});
+ let h=`<div class="calhead"><h2>${MS[m]} ${y}</h2><button id="cp">‹</button><button id="ct">Today</button><button id="cn">›</button><span style="color:var(--mut);font-size:13px">${inM.length} project${inM.length===1?'':'s'} this month</span></div>`;
+ if(!inM.length){$('v-cal').innerHTML=h+'<div class="panel empty">No projects this month for the current filters.</div>';bindCal();return}
+ h+='<div class="gscroll"><table class="g"><thead><tr><th class="pc">Project</th>';
+ for(let d=1;d<=dim;d++){const dt=new Date(y,m,d),w=dt.getDay(),td=+dt===+today;h+=`<th class="${w===0||w===6?'we':''} ${td?'td':''}">${'SMTWTFS'[w]}<br>${d}</th>`}
+ h+='</tr></thead><tbody>';
+ DIVS.forEach(dv=>{const ps=inM.filter(p=>p.div===dv);if(!ps.length)return;h+=`<tr class="dv"><td colspan="${dim+1}">${dv} · ${ps.length}</td></tr>`;
+  ps.forEach(p=>{const c=check(p),s=D(p.start),e=D(p.end||p.start),bs=D(p.buildFrom),be=D(p.buildTo);
+   h+=`<tr class="pr" data-id="${p.id}"><td class="pc" title="${esc(p.name)}"><div class="nm"><span class="dot c-${c.lvl}"></span>${esc(p.name)}</div><small>${esc(p.client)} · ${esc(p.mgr.map(x=>x.split(' ')[0]).join('/')||'no manager')}</small></td>`;
+   for(let d=1;d<=dim;d++){const dt=new Date(y,m,d),w=dt.getDay();let inner='';
+    if(dt>=s&&dt<=e){const first=+dt===+s||d===1,last=+dt===+e||d===dim;inner=`<div class="bar s ${first?'first':''} ${last?'last':''}" style="background:${p.status==='Cancelled'?'var(--off)':DCOL[p.div]};opacity:${p.status==='Cancelled'?.5:1}"></div>`}
+    else if(bs&&dt>=bs&&dt<=(be||bs))inner='<div class="bar b"></div>';
+    if(p.onlineTraining&&+D(p.onlineTraining)===+dt)inner+='<span class="mk">T</span>';
+    h+=`<td class="d ${w===0||w===6?'we':''} ${+dt===+today?'tdc':''}">${inner}</td>`}
+   h+='</tr>'})});
+ $('v-cal').innerHTML=h+'</tbody></table></div><p style="font-size:12.5px;color:var(--mut)">Tap a project to open it. The coloured dot shows how complete its information is.</p>';bindCal();
+ $('v-cal').querySelectorAll('tr.pr').forEach(r=>r.onclick=()=>openForm(+r.dataset.id))}
+function bindCal(){const mv=k=>{let{y,m}=month;m+=k;if(m<0){m=11;y--}if(m>11){m=0;y++}month={y,m};render()};$('cp').onclick=()=>mv(-1);$('cn').onclick=()=>mv(1);$('ct').onclick=()=>{month={y:today.getFullYear(),m:today.getMonth()};render()}}
+/* list */
+function card(p){const c=check(p);return `<div class="card" data-id="${p.id}" style="border-left-color:var(--${c.lvl==='ok'?'ok':c.lvl==='warn'?'warn':c.lvl==='bad'?'bad':'off'})">
+ <div class="chips"><span class="chip dv" style="background:${DCOL[p.div]}">${p.div}</span><span class="chip st">${esc(p.status)}</span>${p.pno?`<span class="chip">#${esc(p.pno)}</span>`:''}</div>
+ <h3>${esc(p.name)}</h3><div class="cl">${esc(p.client)}</div>
+ <div class="meta"><div><span>Dates</span><br>${range(p)}</div><div><span>Venue</span><br>${esc(p.venue||'-')}${p.city?', '+esc(p.city):''}</div><div><span>In-charge</span><br>${esc(p.mgr.join(', ')||'-')}</div><div><span>Staff</span><br>${p.staff??'-'}${p.sup?' + '+p.sup+' sup':''}</div></div>
+ <div>${badge(c)}</div></div>`}
+function renderList(L){$('v-list').innerHTML=L.length?`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>${L.length} projects</b></div><div class="grid">${L.map(card).join('')}</div>`:'<div class="panel empty">No projects match the filters.</div>';
+ $('v-list').querySelectorAll('.card').forEach(c=>c.onclick=()=>openForm(+c.dataset.id))}
+/* dashboard */
+function renderDash(L){const cs=L.map(p=>[p,check(p)]);const n=k=>cs.filter(([,c])=>c.lvl===k).length;
+ const up=L.filter(p=>{const s=D(p.start);return s>=today&&(s-today)/864e5<=30&&p.status!=='Cancelled'}).length;
+ const staff=L.filter(p=>p.status!=='Cancelled').reduce((a,p)=>a+(p.staff||0),0);
+ let h=`<div class="kpis"><div class="kpi dark"><b>${L.length}</b><span>Projects</span></div><div class="kpi"><b>${up}</b><span>Starting in the next 30 days</span></div><div class="kpi"><b>${staff}</b><span>Staff planned</span></div><button class="kpi" data-c="ok"><b style="color:var(--ok)">${n('ok')}</b><span>Complete</span></button><button class="kpi" data-c="warn"><b style="color:var(--warn)">${n('warn')}</b><span>Missing info</span></button><button class="kpi" data-c="bad"><b style="color:var(--bad)">${n('bad')}</b><span>Urgent</span></button></div>`;
+ const mx=Math.max(1,...DIVS.map(d=>L.filter(p=>p.div===d).length));
+ h+=`<div class="two"><div class="panel"><b>Projects by division</b>${DIVS.filter(d=>visibleDivs().includes(d)).map(d=>{const k=L.filter(p=>p.div===d).length;return `<div class="hb"><span>${d}</span><i style="width:${k/mx*100}%;background:${DCOL[d]}"></i><b>${k}</b></div>`}).join('')}</div>
+ <div class="panel"><b>Projects by status</b>${STATUSES.map(s=>{const k=L.filter(p=>p.status===s).length;return `<div class="hb"><span>${s}</span><i style="width:${k/Math.max(1,L.length)*100}%;background:${s==='Cancelled'?'var(--off)':'var(--pu)'}"></i><b>${k}</b></div>`}).join('')}</div></div>`;
+ const mg={};cs.forEach(([p,c])=>(p.mgr.length?p.mgr:['(no manager)']).forEach(m=>{mg[m]=mg[m]||{t:0,w:0,b:0,s:0};mg[m].t++;if(c.lvl==='warn')mg[m].w++;if(c.lvl==='bad')mg[m].b++;mg[m].s+=p.staff||0}));
+ h+=`<div class="panel" style="margin-top:14px;overflow-x:auto"><b>By manager</b><table class="t"><thead><tr><th>Manager</th><th style="text-align:right">Projects</th><th style="text-align:right">Staff</th><th style="text-align:right">Missing info</th><th style="text-align:right">Urgent</th></tr></thead><tbody>${Object.entries(mg).sort((a,b)=>b[1].t-a[1].t).map(([m,v])=>`<tr><td>${esc(m)}</td><td class="n">${v.t}</td><td class="n">${v.s}</td><td class="n" style="color:var(--warn)">${v.w||''}</td><td class="n" style="color:var(--bad)">${v.b||''}</td></tr>`).join('')}</tbody></table></div>`;
+ $('v-dash').innerHTML=h;$('v-dash').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{$('fcomp').value=b.dataset.c;$('tabs').querySelector('[data-v=list]').click()})}
+/* missing */
+function renderMiss(L){const rows=L.map(p=>[p,check(p)]).filter(([,c])=>['warn','bad'].includes(c.lvl)).sort((a,b)=>(a[1].lvl==='bad'?0:1)-(b[1].lvl==='bad'?0:1)||a[0].start.localeCompare(b[0].start));
+ const item=([p,c])=>`<div class="miss ${c.lvl}" data-id="${p.id}"><span class="dot c-${c.lvl}" style="margin-top:5px"></span><div class="x"><h4>${esc(p.name)} <span style="font-weight:500;color:var(--mut)">· ${esc(p.client)}</span></h4><div style="font-size:12.5px;color:var(--mut);margin-bottom:6px">${p.div} · ${range(p)} · ${esc(p.mgr.join(', ')||'no manager')}${c.days<0&&D(p.end||p.start)>=today?' · running now':c.days===0?' · starts today':c.days>0&&c.days<=60?' · starts in '+c.days+' day'+(c.days===1?'':'s'):''}</div><div class="chips">${c.miss.map(m=>`<span class="chip">${esc(m.l)}</span>`).join('')}</div></div></div>`;
+ const bad=rows.filter(r=>r[1].lvl==='bad'),warn=rows.filter(r=>r[1].lvl==='warn');
+ $('v-miss').innerHTML=rows.length?(bad.length?`<h2 class="sec" style="color:var(--bad)">Urgent · ${bad.length}</h2>${bad.map(item).join('')}`:'')+(warn.length?`<h2 class="sec">Missing info · ${warn.length}</h2>${warn.map(item).join('')}`:''):'<div class="panel empty">Everything is complete. Nice work.</div>';
+ $('v-miss').querySelectorAll('.miss').forEach(c=>c.onclick=()=>openForm(+c.dataset.id))}
+/* form */
+const F=(k,l,inp,o={})=>`<div class="fld ${o.full?'full':''}" data-k="${k}"><label>${l}${o.rq?' <span class="rq">*</span>':''}</label>${inp}</div>`;
+const sel=(k,arr,v,ph='Select…')=>`<select data-f="${k}"><option value="">${ph}</option>${arr.map(a=>`<option ${a===v?'selected':''}>${esc(a)}</option>`).join('')}</select>`;
+const txt=(k,v,ph='',t='text')=>`<input data-f="${k}" type="${t}" value="${esc(v??'')}" placeholder="${esc(ph)}">`;
+const seg=(k,v)=>`<div class="seg" data-seg="${k}">${['Yes','No','N/A'].map(x=>`<button type="button" class="${v===x?'on':''}">${x}</button>`).join('')}</div>`;
+const pp=(k,v,list)=>`<div class="ppl" data-ppl="${k}">${list.map(n=>`<button type="button" class="${v.includes(n)?'on':''}">${esc(n)}</button>`).join('')}</div>`;
+function blank(){return{id:Math.max(0,...P.map(p=>p.id))+1,div:visibleDivs().length===1?visibleDivs()[0]:'',status:'Not started',mgr:[],asst:[],onsite:'',cpt:'',scope:'Local',type:'',service:'',region:'',client:'',pno:'',name:'',city:'',venue:'',hall:'',contactName:'',contactNo:'',start:'',end:'',buildFrom:'',buildTo:'',onlineTraining:'',onsiteTraining:'',timings:'',sup:null,staff:null,roles:'',staffNames:'',uniform:'',accreditation:'',contract:'',waiver:'',budget:'',payment:'',cost:'',costing:'',notes:'',history:[]}}
+function openForm(id){editId=id;const p=id?P.find(x=>x.id===id):blank();form=JSON.parse(JSON.stringify(p));
+ $('fTitle').textContent=id?'Edit project':'New project';$('delBtn').hidden=!id||ACC!=='admin';$('sBtn').hidden=!canEdit();drawForm();$('ov').classList.add('show');$('drawer').classList.add('show');$('fBody').scrollTop=0}
+function catCode(f){return [f.scope,f.type,f.service||(f.div==='FOH AUH'||f.div==='FOH DXB'?'FOH':f.div),f.region].filter(Boolean).join('_').replace(/ /g,'')}
+function drawForm(){const f=form;const dv=f.div;const team=dv?[...(TEAM[dv]||[]),'Samir Haidar']:Object.values(TEAM).flat();
+ const ro=!canEdit();
+ let h=`<fieldset><legend>Project</legend><div class="fg">
+ ${F('div','Division',sel('div',visibleDivs(),f.div),{rq:1})}${F('status','Status',sel('status',STATUSES,f.status),{rq:1})}
+ ${F('name','Project name',txt('name',f.name,'e.g. IDEX 2027'),{rq:1,full:1})}
+ ${F('pno','Project number',txt('pno',f.pno,'e.g. 24805'))}${F('hall','Hall / area',txt('hall',f.hall,'e.g. Hall 7'))}
+ ${F('scope','Local / International',sel('scope',SCOPES,f.scope))}${F('type','Category type',sel('type',TYPES,f.type),{rq:1})}
+ ${F('service','Service',sel('service',SERVICES,f.service))}${F('region','Region',sel('region',REGIONS,f.region))}
+ <div class="full"><label>Category code (made automatically)</label><div class="code" id="ccode">${esc(catCode(f))||'-'}</div></div></div></fieldset>
+ <fieldset><legend>People</legend><div class="fg">
+ <div class="fld full" data-k="mgr"><label>Projects in-charge <span class="rq">*</span></label>${pp('mgr',f.mgr,team)}</div>
+ <div class="fld full" data-k="asst"><label>Project assistant</label>${pp('asst',f.asst,team)}</div>
+ ${F('onsite','Onsite manager (Vibes rep)',txt('onsite',f.onsite,'Name'))}${F('cpt','Vibes CPT in-charge',txt('cpt',f.cpt,'Name'))}</div></fieldset>
+ <fieldset><legend>Client</legend><div class="fg">
+ ${F('client','Client company',`<input data-f="client" list="clients" value="${esc(f.client)}" placeholder="Start typing… or add a new client">`,{rq:1,full:1})}
+ ${F('contactName','Client contact name',txt('contactName',f.contactName,'Name'))}${F('contactNo','Client contact number',txt('contactNo',f.contactNo,'+971…','tel'))}</div></fieldset>
+ <fieldset><legend>Location</legend><div class="fg">${F('city','City',sel('city',CITIES,f.city),{rq:1})}${F('venue','Venue',`<input data-f="venue" list="venues" value="${esc(f.venue)}" placeholder="e.g. ADNEC">`,{rq:1})}</div></fieldset>
+ <fieldset><legend>Dates</legend><div class="fg">
+ ${F('start','Show from',txt('start',f.start,'','date'),{rq:1})}${F('end','Show to',txt('end',f.end,'','date'),{rq:1})}
+ ${F('buildFrom','Build-up from',txt('buildFrom',f.buildFrom,'','date'))}${F('buildTo','Build-up to',txt('buildTo',f.buildTo,'','date'))}
+ ${F('onlineTraining','Online training date',txt('onlineTraining',f.onlineTraining,'','date'))}${F('onsiteTraining','Onsite training',txt('onsiteTraining',f.onsiteTraining,'e.g. 1 hr prior'))}</div></fieldset>
+ <fieldset><legend>Staffing</legend><div class="fg">
+ ${F('timings','Timings',txt('timings',f.timings,'e.g. 9:00 AM – 5:00 PM'),{rq:1,full:1})}
+ ${F('staff','No. of staff',txt('staff',f.staff,'0','number'),{rq:1})}${F('sup','No. of supervisors',txt('sup',f.sup,'0','number'))}
+ ${F('roles','Staff roles',txt('roles',f.roles,'e.g. 4 ushers, 2 registration'),{full:1})}
+ ${F('uniform','Staff uniform',`<input data-f="uniform" list="unis" value="${esc(f.uniform)}" placeholder="Pick or type">`,{rq:1})}
+ ${F('staffNames','Staff names & numbers',`<textarea data-f="staffNames" placeholder="One per line: Name – number">${esc(f.staffNames)}</textarea>`,{full:1})}</div></fieldset>
+ <fieldset><legend>Compliance</legend><div class="fg">${F('accreditation','Accreditation required',seg('accreditation',f.accreditation),{rq:1})}${F('contract','Contract required',seg('contract',f.contract))}${F('waiver','Waiver required',seg('waiver',f.waiver))}</div></fieldset>
+ <fieldset><legend>Finance</legend><div class="fg">${F('budget','Budget signed',seg('budget',f.budget),{rq:1})}${F('payment','Payment terms',sel('payment',PAYS,f.payment))}
+ ${F('cost','Project cost (AED)',txt('cost',f.cost,'0.00','number'))}${F('costing','Costing status',sel('costing',COSTS,f.costing))}</div></fieldset>
+ <fieldset><legend>Notes</legend>${F('notes','Notes',`<textarea data-f="notes" placeholder="Anything the team should know">${esc(f.notes)}</textarea>`,{full:1})}</fieldset>
+ ${f.history&&f.history.length?`<fieldset><legend>History</legend><div class="hist">${f.history.slice().reverse().map(x=>`<div><b>${esc(x.by)}</b> · ${esc(x.t.replace('T',' '))} · ${esc(x.what)}</div>`).join('')}</div></fieldset>`:''}
+ <datalist id="clients">${[...new Set(P.map(p=>p.client))].sort().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <datalist id="venues">${[...new Set(P.map(p=>p.venue).filter(Boolean))].sort().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <datalist id="unis">${UNIS.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`;
+ $('fBody').innerHTML=h;
+ if(ro)$('fBody').querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+ const B=$('fBody');
+ B.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{const k=el.dataset.f;let v=el.value;if(['staff','sup'].includes(k))v=v===''?null:Number(v);form[k]=v;if(k==='start'&&(!form.end||form.end<v)){form.end=v;B.querySelector('[data-f=end]').value=v}if(k==='div'){drawForm();return}upd()}));
+ B.querySelectorAll('[data-seg]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.seg;form[k]=form[k]===b.textContent?'':b.textContent;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===form[k]));upd()});
+ B.querySelectorAll('[data-ppl]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.ppl,n=b.textContent;form[k]=form[k].includes(n)?form[k].filter(x=>x!==n):[...form[k],n];b.classList.toggle('on');upd()});
+ upd()}
+function upd(){const c=check(form);const tot=KEY.length,have=tot-KEY.filter(([k])=>empty(form[k])).length;
+ $('pTxt').innerHTML=`<b>${have} of ${tot}</b> key details filled`;$('pBar').style.width=(have/tot*100)+'%';$('pBar').style.background=c.lvl==='bad'?'var(--bad)':c.lvl==='warn'?'var(--warn)':'var(--ok)';$('pBadge').innerHTML=badge(c);
+ const mk=new Set(c.miss.map(m=>m.k)),crit=new Set(c.miss.filter(m=>m.c).map(m=>m.k));
+ $('fBody').querySelectorAll('.fld').forEach(el=>{const k=el.dataset.k;el.classList.toggle('missing',mk.has(k)||(k==='end'&&mk.has('start')));el.classList.toggle('crit',c.lvl==='bad'&&crit.has(k))});
+ const cc=$('ccode');if(cc)cc.textContent=catCode(form)||'-'}
+function closeForm(){$('ov').classList.remove('show');$('drawer').classList.remove('show');editId=null}
+$('xBtn').onclick=$('cBtn').onclick=$('ov').onclick=closeForm;
+$('sBtn').onclick=()=>{const f=form;const need=[['div','Division'],['name','Project name'],['client','Client company'],['start','Show from']].filter(([k])=>empty(f[k]));
+ if(need.length){toast('Please fill: '+need.map(x=>x[1]).join(', '));return}
+ if(f.end&&f.end<f.start){toast('Show to date is before Show from');return}
+ const now=new Date(),t=now.toISOString().slice(0,16);
+ if(editId){const old=P.find(p=>p.id===editId);const ch=Object.keys(f).filter(k=>k!=='history'&&JSON.stringify(f[k])!==JSON.stringify(old[k]));if(!ch.length){closeForm();return}
+  f.history=[...(old.history||[]),{t,by:ME+(TEMP?' (temp)':''),what:'Changed: '+ch.join(', ')}];P[P.indexOf(old)]=f}
+ else{f.history=[{t,by:ME+(TEMP?' (temp)':''),what:'Created project'}];P.push(f)}
+ persist();closeForm();setupFilters();render();toast('Project saved')};
+$('delBtn').onclick=()=>{form.status='Cancelled';$('sBtn').click()};
+$('newBtn').onclick=()=>openForm(null);
+$('resetBtn').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}load();setupFilters();render();toast('Test data reset to the 40 sample projects')};
+$('xlsBtn').onclick=()=>{if(typeof XLSX==='undefined'){toast('Excel library not loaded');return}
+ const rows=filtered().map(p=>{const c=check(p);return{'Division':p.div,'Status':p.status,'Info':LV[c.lvl][0],'Missing':c.miss.map(m=>m.l).join(', '),'Project number':p.pno,'Project name':p.name,'Client':p.client,'Category':catCode(p),'In-charge':p.mgr.join(', '),'Assistant':p.asst.join(', '),'City':p.city,'Venue':p.venue,'Show from':p.start,'Show to':p.end,'Timings':p.timings,'Staff':p.staff,'Supervisors':p.sup,'Uniform':p.uniform,'Accreditation':p.accreditation,'Budget signed':p.budget,'Payment terms':p.payment}});
+ const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Projects');XLSX.writeFile(wb,'Vibes_Projects_2027_test.xlsx')};
+$('ftog').onclick=()=>{const b=$('fbox');b.classList.toggle('shut');$('ftog').textContent=b.classList.contains('shut')?'Show filters':'Hide filters'};
+load();
+</script>
+</body>
+</html>
