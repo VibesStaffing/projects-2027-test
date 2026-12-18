@@ -168,7 +168,7 @@ footer{font-size:12px;color:var(--mut);text-align:center;padding:20px}footer but
  <div id="shared">
   <div class="controls">
    <span class="calonly"><button class="btn btn-nav" id="cPrev">Prev</button><span class="month-label" id="cLabel"></span><button class="btn btn-nav" id="cNext">Next</button><span class="btn" aria-hidden="true" style="visibility:hidden">Today</span></span><button class="btn btn-refresh" id="cRefresh">Refresh Data</button><span class="month-label notcal" id="tabLabel"></span>
-   <button class="btn btn-export" id="cXp">Export Excel</button><button class="btn btn-viewrange calonly" id="cVr">View Range</button>
+   <button class="btn btn-export" id="cXp">Export Excel</button><button class="btn btn-viewrange" id="cVr">View Range</button>
    <input class="filter-select" id="cQ" placeholder="Search project, client, venue, P.N…" style="min-width:220px">
    <div class="multi-select" data-ms="st" data-all="All Statuses"></div>
    <div class="multi-select" data-ms="div" data-all="All Divisions"></div>
@@ -273,15 +273,17 @@ function setupFilters(){buildMS()}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;[...$('tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));['cal','list','dash','miss'].forEach(v=>$('v-'+v).hidden=v!==view);$('xpPanel').classList.remove('open');$('vrPanel').classList.remove('open');render()};
 const infoLegend='<span><i class="dot c-ok"></i>Complete</span><span><i class="dot c-warn"></i>Missing info</span><span><i class="dot c-bad"></i>Urgent: starts within '+URGENT_DAYS+' days (or running) with key info missing</span><span><i class="dot c-off"></i>Cancelled</span>';
 function render(){const mc=P.filter(p=>visibleDivs().includes(p.div)&&['warn','bad'].includes(check(p).lvl)).length;$('missCount').textContent=mc?'('+mc+')':'';
- document.querySelectorAll('.calonly').forEach(x=>x.style.display=view==='cal'?'':'none');document.querySelectorAll('.notcal').forEach(x=>x.style.display=view==='cal'?'none':'');
- $('tabLabel').textContent={list:'All projects',dash:'Dashboard',miss:'Missing info'}[view]||'';
+ document.querySelectorAll('.calonly').forEach(x=>x.style.display=view==='cal'?'':'none');$('cVr').style.display=(view==='cal'||view==='list')?'':'none';if(view!=='cal'&&view!=='list')$('vrPanel').classList.remove('open');document.querySelectorAll('.notcal').forEach(x=>x.style.display=view==='cal'?'none':'');
+ $('tabLabel').textContent={list:listRange?'Projects '+fmtR(listRange):'All projects',dash:'Dashboard',miss:'Missing info'}[view]||'';
  if(view==='cal'){renderCal();return}
- const L=filtered();$('sbar').textContent=L.length+' projects match the filters · '+new Date().toLocaleString('en-GB');
+ const L=view==='list'?listFiltered():filtered();$('sbar').textContent=L.length+' projects match the filters'+(view==='list'&&listRange?' · dates '+fmtR(listRange):'')+' · '+new Date().toLocaleString('en-GB');
  $('cLegend').innerHTML=visibleDivs().map(d=>`<div class="legend-item"><div class="legend-dot" style="background:${COLORS[d]}"></div>${d}</div>`).join('')+infoLegendItems();
  if(view==='list')renderList(L);if(view==='dash')renderDash(L);if(view==='miss')renderMiss(L)}
 const infoLegendItems=()=>`<div class="legend-item" style="margin-left:10px;color:#666;font-weight:500">Info:</div><div class="legend-item"><span class="info-dot c-ok"></span>Complete</div><div class="legend-item"><span class="info-dot c-warn"></span>Missing info</div><div class="legend-item"><span class="info-dot c-bad"></span>Urgent</div><div class="legend-item"><span class="info-dot c-off"></span>Cancelled</div>`;
 /* ===== Calendar: same features as the live calendar ===== */
-let viewStart=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),customRange=null,selCol=null;
+let viewStart=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),customRange=null,selCol=null,listRange=null;
+const fmtR=r=>fmt(dk(r.start))+' – '+fmt(dk(r.end));
+function listFiltered(){const L=filtered();if(!listRange)return L;return L.filter(p=>{const r=pr(p);return r.vs<=listRange.end&&r.ve>=listRange.start})}
 const MSV={};
 function msOptions(k){const vis=P.filter(p=>visibleDivs().includes(p.div));
  if(k==='div')return visibleDivs();if(k==='st')return STATUSES;if(k==='mgr')return [...new Set(vis.flatMap(p=>p.mgr))].sort();if(k==='asst')return [...new Set(vis.flatMap(p=>p.asst))].sort();
@@ -333,11 +335,11 @@ function renderCal(){
  T.querySelectorAll('th[data-col]').forEach(th=>th.onclick=()=>{selCol=selCol===th.dataset.col?null:th.dataset.col;renderCal()});
  T.querySelectorAll('[data-id]').forEach(el=>{el.onclick=()=>openForm(+el.dataset.id);if(el.classList.contains('bar')){const p=P.find(x=>x.id===+el.dataset.id);el.onmouseenter=()=>{$('tip').innerHTML=tipHTML(p);$('tip').style.display='block'};el.onmousemove=e=>{$('tip').style.left=Math.min(e.clientX+14,innerWidth-330)+'px';$('tip').style.top=(e.clientY-10)+'px'};el.onmouseleave=()=>$('tip').style.display='none'}})}
 const tog=(open,close)=>{$(close).classList.remove('open');$(open).classList.toggle('open')};
-$('cVr').onclick=()=>{const a=customRange?customRange.start:viewStart,b=customRange?customRange.end:new Date(viewStart.getFullYear(),viewStart.getMonth()+1,0);$('vrFrom').value=dk(a);$('vrTo').value=dk(b);tog('vrPanel','xpPanel')};
+$('cVr').onclick=()=>{if(view==='list'){const a=listRange?listRange.start:new Date(TODAY.getFullYear(),TODAY.getMonth(),1),b=listRange?listRange.end:new Date(TODAY.getFullYear(),TODAY.getMonth()+1,0);$('vrFrom').value=dk(a);$('vrTo').value=dk(b);tog('vrPanel','xpPanel');return}const a=customRange?customRange.start:viewStart,b=customRange?customRange.end:new Date(viewStart.getFullYear(),viewStart.getMonth()+1,0);$('vrFrom').value=dk(a);$('vrTo').value=dk(b);tog('vrPanel','xpPanel')};
 $('vrX').onclick=()=>$('vrPanel').classList.remove('open');
-$('vrGo').onclick=()=>{const a=D($('vrFrom').value),b=D($('vrTo').value);if(!a||!b){toast('Please select both From and To dates.');return}if(b<a){toast('The To date must be on or after the From date.');return}customRange={start:a,end:b};$('vrPanel').classList.remove('open');renderCal()};
-$('vrReset').onclick=()=>{customRange=null;$('vrPanel').classList.remove('open');renderCal()};
-$('cXp').onclick=()=>{if(view!=='cal'){exportList(filtered());return}const d=getDays();$('xpFrom').value=dk(d[0]);$('xpTo').value=dk(d[d.length-1]);tog('xpPanel','vrPanel')};
+$('vrGo').onclick=()=>{const a=D($('vrFrom').value),b=D($('vrTo').value);if(!a||!b){toast('Please select both From and To dates.');return}if(b<a){toast('The To date must be on or after the From date.');return}if(view==='list'){listRange={start:a,end:b};$('vrPanel').classList.remove('open');render();return}customRange={start:a,end:b};$('vrPanel').classList.remove('open');renderCal()};
+$('vrReset').onclick=()=>{if(view==='list'){listRange=null;$('vrPanel').classList.remove('open');render();return}customRange=null;$('vrPanel').classList.remove('open');renderCal()};
+$('cXp').onclick=()=>{if(view!=='cal'){exportList(view==='list'?listFiltered():filtered());return}const d=getDays();$('xpFrom').value=dk(d[0]);$('xpTo').value=dk(d[d.length-1]);tog('xpPanel','vrPanel')};
 $('xpX').onclick=()=>$('xpPanel').classList.remove('open');
 const ARGB=h=>'FF'+String(h||'#888888').replace('#','').toUpperCase();
 $('xpGo').onclick=async()=>{if(typeof ExcelJS==='undefined'){toast('Excel library not loaded');return}
